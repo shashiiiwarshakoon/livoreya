@@ -1,0 +1,292 @@
+/*
+ * Livoreya look, taken from the final UI design (dark glass, violet-pink aurora, yellow actions).
+ * Tailwind gives us utility classes; the few shared pieces (buttons, cards, inputs) live below
+ * as component classes so every page uses exactly the same style.
+ */
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter Variable', 'Noto Sans Sinhala Variable', system-ui, sans-serif;
+  --font-display:
+    'Sora Variable', 'Inter Variable', 'Noto Sans Sinhala Variable', system-ui, sans-serif;
+
+  --color-page: #09091f;
+  --color-ink: #f1f0f7;
+  --color-ink-soft: #d2d0e6;
+  --color-ink-muted: #a9a7c7;
+  --color-link: #df7bf8;
+  --color-violet: #5e50fb;
+  --color-purple: #a23ff7;
+  --color-select: #b167f2;
+  --color-sun: #fdbf2c;
+  --color-danger: #ff9db0;
+  --color-success: #5ee6c6;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--font-sans);
+    color: #ffffff;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    background-color: #09091f;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1440' height='900'%3E%3Cdefs%3E%3CradialGradient id='m' cx='50%25' cy='0%25' r='80%25'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='.55' stop-color='%23fff' stop-opacity='.35'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/radialGradient%3E%3Cmask id='k'%3E%3Crect width='1440' height='900' fill='url(%23m)'/%3E%3C/mask%3E%3Cpattern id='p' width='56' height='56' patternUnits='userSpaceOnUse' x='-8'%3E%3Cpath d='M56 0H0V56' fill='none' stroke='%23C9B6FF' stroke-opacity='.075'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='1440' height='900' fill='url(%23p)' mask='url(%23k)'/%3E%3C/svg%3E"),
+      radial-gradient(1400px 760px at 50% -260px, rgba(140, 80, 255, 0.58), transparent 72%),
+      radial-gradient(980px 700px at 8% -140px, rgba(104, 64, 246, 0.56), transparent 70%),
+      radial-gradient(1080px 760px at 94% -160px, rgba(218, 72, 176, 0.58), transparent 70%),
+      radial-gradient(820px 560px at 72% 440px, rgba(236, 72, 153, 0.2), transparent 70%),
+      radial-gradient(980px 800px at -10% 720px, rgba(96, 72, 240, 0.36), transparent 70%),
+      radial-gradient(1000px 780px at 106% 1450px, rgba(200, 70, 230, 0.34), transparent 70%),
+      radial-gradient(760px 560px at 30% 1850px, rgba(236, 72, 153, 0.1), transparent 70%),
+      radial-gradient(1000px 840px at -8% 2300px, rgba(96, 70, 240, 0.34), transparent 70%),
+      radial-gradient(1000px 780px at 106% 3100px, rgba(200, 70, 230, 0.32), transparent 70%),
+      radial-gradient(760px 560px at 70% 3500px, rgba(236, 72, 153, 0.09), transparent 70%),
+      radial-gradient(980px 820px at -8% 3900px, rgba(96, 70, 240, 0.26), transparent 70%),
+      radial-gradient(1500px 480px at 50% 100%, rgba(192, 66, 230, 0.16), transparent 70%),
+      linear-gradient(180deg, #0b0a26 0%, #08091f 48%, #0c0a24 100%);
+    background-repeat: no-repeat;
+    background-position:
+      center top,
+      0 0,
+      0 0,
+      0 0,
+      0 0,
+      0 0,
+      0 0,
+      0 0,
+      0 0,
+      0 0,
+      0 0,
+      0 0,
+      0 0,
+      0 0;
+    background-size:
+      1440px 900px,
+      auto,
+      auto,
+      auto,
+      auto,
+      auto,
+      auto,
+      auto,
+      auto,
+      auto,
+      auto,
+      auto,
+      auto,
+      auto;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  a {
+    color: var(--color-link);
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: #ffffff;
+  }
+
+  ::selection {
+    background: #7c5cf0;
+    color: #ffffff;
+  }
+
+  /* Visible focus for keyboard users on every control. */
+  :focus-visible {
+    outline: 2px solid #c79bff;
+    outline-offset: 2px;
+  }
+
+  input[type='checkbox'] {
+    accent-color: var(--color-purple);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* White-to-lavender heading text, as in the design. */
+  .title-gradient {
+    background: linear-gradient(180deg, #ffffff 25%, #f1e6ff 62%, #d8c2ff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 0 22px;
+    border-radius: 999px;
+    border: 0;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background 0.15s ease,
+      opacity 0.15s ease;
+  }
+
+  .btn:disabled,
+  .btn[aria-disabled='true'] {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+
+  /* Primary (yellow) */
+  .bp {
+    background: linear-gradient(180deg, #ffd34d, #fdbf2c);
+    color: #0b0d26;
+    box-shadow:
+      0 10px 28px rgba(253, 194, 50, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  }
+
+  .bp:hover:not(:disabled) {
+    background: linear-gradient(180deg, #ffdd70, #ffc843);
+    color: #0b0d26;
+  }
+
+  /* Secondary (glass outline) */
+  .bw {
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+    border: 1px solid rgba(175, 155, 255, 0.36);
+  }
+
+  .bw:hover:not(:disabled) {
+    background: rgba(160, 120, 255, 0.16);
+    color: #ffffff;
+  }
+
+  .card {
+    position: relative;
+    border-radius: 16px;
+    background: linear-gradient(180deg, rgba(31, 28, 70, 0.95), rgba(20, 18, 49, 0.96));
+    border: 1px solid rgba(170, 150, 255, 0.4);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.06),
+      0 14px 34px -16px rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(14px);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(170, 150, 255, 0.34);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .lbl {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #f4f3fa;
+  }
+
+  .inp {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 48px;
+    padding: 10px 14px;
+    border: 1px solid rgba(170, 150, 255, 0.26);
+    border-radius: 14px;
+    background: rgba(27, 33, 72, 0.85);
+    color: #ffffff;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 400;
+  }
+
+  .inp::placeholder {
+    color: #9c9abd;
+  }
+
+  .inp[aria-invalid='true'] {
+    border-color: var(--color-danger);
+  }
+
+  /* An input with an icon on the left (and an optional button on the right). */
+  .fi {
+    position: relative;
+    display: block;
+  }
+
+  .fi > svg {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: #eceaff;
+  }
+
+  .fi .inp {
+    padding-left: 46px;
+  }
+
+  .fi .inp.has-action {
+    padding-right: 50px;
+  }
+
+  .field-error {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-danger);
+  }
+
+  /* Glass top bar with a soft gradient line under it. */
+  .hdr {
+    background:
+      linear-gradient(
+          90deg,
+          transparent,
+          rgba(196, 140, 255, 0.5) 25%,
+          rgba(240, 110, 200, 0.45) 70%,
+          transparent
+        )
+        left bottom / 100% 1px no-repeat,
+      rgba(10, 9, 34, 0.38);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 10px 40px rgba(60, 20, 140, 0.18);
+  }
+
+  /* The neon wave along the bottom of the log in page. */
+  .wave {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 230' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%235E50FB' stop-opacity='.35'/%3E%3Cstop offset='.38' stop-color='%23CD3DDD'/%3E%3Cstop offset='.72' stop-color='%23F071C8'/%3E%3Cstop offset='1' stop-color='%238E5CF8' stop-opacity='.7'/%3E%3C/linearGradient%3E%3ClinearGradient id='f' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%239D3DE0' stop-opacity='.1'/%3E%3Cstop offset='1' stop-color='%230C1236' stop-opacity='0'/%3E%3C/linearGradient%3E%3Cfilter id='b' x='-5%25' y='-60%25' width='110%25' height='220%25'%3E%3CfeGaussianBlur stdDeviation='7'/%3E%3C/filter%3E%3C/defs%3E%3Cpath d='M0 196 C260 150 520 162 760 198 S1180 228 1440 162 L1440 230 L0 230Z' fill='url(%23f)'/%3E%3Cpath d='M0 196 C260 150 520 162 760 198 S1180 228 1440 162' fill='none' stroke='url(%23g)' stroke-width='9' opacity='.22' filter='url(%23b)'/%3E%3Cpath d='M0 196 C260 150 520 162 760 198 S1180 228 1440 162' fill='none' stroke='url(%23g)' stroke-width='1.6' opacity='.55'/%3E%3Cpath d='M0 210 C300 172 560 180 800 210 S1200 232 1440 184' fill='none' stroke='url(%23g)' stroke-width='1' opacity='.3'/%3E%3Cpath d='M0 222 C320 192 600 198 840 222 S1220 236 1440 204' fill='none' stroke='url(%23g)' stroke-width='.8' opacity='.18'/%3E%3C/svg%3E")
+      center bottom / 100% 230px no-repeat;
+  }
+}
